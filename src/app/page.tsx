@@ -11,7 +11,7 @@ export default function Home() {
           </span>
         </p>
         <p className="reveal-2 font-primary text-4xl md:text-7xl font-light">
-          UI focused software engineer crafting polished, digital experiences.
+          UI focused software engineer crafting polished digital experiences.
         </p>
         <ArrowLink
           href="/projects"

@@ -15,9 +15,13 @@ import blogCardImg from "@/app/assets/blogCard.webp";
 import cartCardImg from "@/app/assets/cartCard.webp";
 import commerceRowImg from "@/app/assets/commerceRow.webp";
 import inPageSearchImg from "@/app/assets/inPageSearch.webp";
+import inCartQuickShopPoster from "@/app/assets/inCartQuickShopPoster.webp";
+import mobileImgPaginationPoster from "@/app/assets/mobileImgPaginationPoster.webp";
 import type { ComponentShot } from "./ComponentGallery";
+import type { ProjectFeature } from "./FeatureList";
 
 export interface ProjectDetails {
+  context?: string;
   problem?: string;
   what?: string;
   role?: string[];
@@ -34,10 +38,54 @@ export interface Project {
   demoLink?: string;
   images: StaticImageData[];
   components?: ComponentShot[];
+  features?: ProjectFeature[];
   tech: string[];
 }
 
 export const projectData: Project[] = [
+  {
+    slug: "storefront-design",
+    year: "2025-2026",
+    title: "post-launch design & features",
+    description: "Designed and built by me for goop.com",
+    fullDescription: {
+      context:
+        "After goop.com relaunched on Shopify in August 2025, the team no longer had a dedicated designer, but the storefront still needed new features and ongoing improvements. I took on more of the design and UX decisions, working within the design system established for the relaunch and partnering with marketing and merchandising to understand their goals. I then designed and implemented the solutions.",
+    },
+    features: [
+      {
+        title: "in-cart quick shop",
+        problem:
+          "New upsell carousels in the mini cart needed to accommodate products with multiple sizes or colors. Preselecting a variant risked adding the wrong option to a shopper's cart, while excluding those products would limit the recommendations we could show. The carousel cards also didn't have enough space to display variant options.",
+        solution:
+          "Built a quick shop that opens at the bottom of the mini cart, allowing shoppers to select a size or color without leaving their cart. I used Claude to explore several visual treatments side by side. Since the mini cart already opens as an overlay, I ruled out another overlay and chose a drop shadow to distinguish the quick shop while keeping it visually consistent with the existing design system.",
+        video: {
+          src: "/videos/in-cart-quick-shop.mp4",
+          poster: inCartQuickShopPoster,
+        },
+      },
+      {
+        title: "mobile image carousel",
+        problem:
+          "Marketing wanted product images displayed in a horizontal carousel rather than stacked vertically, particularly on mobile where vertical image stacks took up considerable space.",
+        solution:
+          "Recommended starting with mobile, where horizontal swiping is a natural interaction. I also redesigned the pagination to make it easier for shoppers to understand where they were within the image set.",
+        video: {
+          src: "/videos/mobile-image-pagination.mp4",
+          poster: mobileImgPaginationPoster,
+        },
+      },
+      {
+        title: "fit scale",
+        problem:
+          "Shoppers needed a clearer way to understand how a garment fits before making a purchase.",
+        solution:
+          "Worked with merchandising to develop a five-point fit scale that communicates how a product fits, giving shoppers a more consistent and intuitive way to assess fit across products.",
+      },
+    ],
+    images: [],
+    tech: ["React", "TypeScript", "Tailwind CSS", "Shopify Hydrogen", "Claude"],
+  },
   {
     slug: "shopify-migration",
     year: "2025",
@@ -54,7 +102,7 @@ export const projectData: Project[] = [
         "Developed specialized components for editorial experiences, including articles, recipes, travel guides, and podcasts, integrating content from Payload CMS",
       ],
       result:
-        "Improved site speed by 41% and generated $250K in savings through a streamlined technology stack and reduced engineering overhead.\n\nThe new platform gives internal teams more control over site content and merchandising, streamlines editorial publishing, and delivers a faster shopping experience. Teams can now manage more updates independently, reducing their reliance on engineering.",
+        "Improved site speed by 41%.\n\nThe new platform gives internal teams more control over site content and merchandising, streamlines editorial publishing, and delivers a faster shopping experience. Teams can now manage more updates independently, reducing their reliance on engineering.",
     },
     link: "link",
     images: [goopPlpImg, inPageSearchImg, editorialImg, aboutGoopImg],
@@ -93,12 +141,12 @@ export const projectData: Project[] = [
   {
     slug: "component-library",
     year: "2024",
-    title: "reusable UI component libraries",
-    description: "React component libraries and design systems in Storybook",
+    title: "component libraries & design systems",
+    description: "React component libraries and design systems across goop.com",
     fullDescription: {
       problem:
         "goop needed to ensure consistent branding across its website, both in the legacy experience (which was composed of micro-frontends) and during its redesign.",
-      what: "Developed and maintained React component libraries in Storybook for both the legacy and redesigned goop.com experiences. The legacy library supported visual consistency across multiple micro-frontends, while the Shopify rebuild involved creating a new library of reusable components in collaboration with designers, translating Figma designs and prototypes into functional UI.",
+      what: "Worked across several generations of goop's component libraries, starting with an early library for the original Spree storefront. Most extensively, developed and maintained a React component library in Storybook for the legacy goop.com experience, keeping branding consistent across its micro-frontends. For the Shopify rebuild, built a design system of reusable components within the Hydrogen storefront, also documented in Storybook, working with designers to translate Figma designs and prototypes into functional UI.",
       role: [
         "Created foundational components such as buttons, headlines, and form elements, accounting for each interactive state (hover, active, disabled)",
         "Built product cards, carousels, and other commerce components",

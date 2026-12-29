@@ -20,7 +20,7 @@ const syne = Syne({
 export const metadata: Metadata = {
   title: "Natalie Roode | Software Engineer",
   description:
-    "UI focused software engineer crafting polished, digital experiences.",
+    "UI focused software engineer crafting polished digital experiences.",
 };
 
 export default function RootLayout({

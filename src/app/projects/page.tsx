@@ -62,7 +62,7 @@ export default function Projects() {
 
           <ProjectGroup
             title="this & that"
-            description="A collection of projects from my early development work. These are the experiments, side projects and first attempts where I learned by building. They aren’t polished case studies, but they show where I started."
+            description="A collection of projects from my early development work. These are the experiments, side projects and first attempts where I learned by building."
             className="reveal-4"
           >
             {earlyProjectData.map((p) => {
