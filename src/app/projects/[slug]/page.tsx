@@ -101,33 +101,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="reveal-4"
           />
         )}
-        {project.images.map((image, i) => {
-          const portrait = image.height > image.width;
-
-          return (
-            <BrowserFrame
-              key={image.src}
-              className={`reveal-4 ${portrait ? "max-w-sm mx-auto" : ""}`}
-            >
-              <div
-                className={
-                  portrait
-                    ? ""
-                    : "aspect-video overflow-y-auto [scrollbar-width:thin]"
-                }
-              >
-                <Image
-                  src={image}
-                  alt={`${project.title} screenshot ${i + 1}`}
-                  sizes={portrait ? "384px" : imageSizes}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  placeholder="blur"
-                  className="w-full min-h-full object-cover object-top"
-                />
-              </div>
-            </BrowserFrame>
-          );
-        })}
+        {project.images.map((image, i) => (
+          <BrowserFrame key={image.src} className="reveal-4">
+            <div className="aspect-video overflow-y-auto [scrollbar-width:thin]">
+              <Image
+                src={image}
+                alt={`${project.title} screenshot ${i + 1}`}
+                sizes={imageSizes}
+                loading={i === 0 ? "eager" : "lazy"}
+                placeholder="blur"
+                className="w-full min-h-full object-cover object-top"
+              />
+            </div>
+          </BrowserFrame>
+        ))}
       </div>
     </section>
   );

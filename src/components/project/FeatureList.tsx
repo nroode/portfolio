@@ -18,14 +18,16 @@ export default function FeatureList({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-col gap-16 md:gap-24 ${className}`}>
+    <div
+      className={`flex flex-col gap-16 md:grid md:grid-cols-2 md:gap-x-16 md:gap-y-10 ${className}`}
+    >
       {features.map(({ title, problem, solution, video }) => (
         <article
           key={title}
-          className="md:grid md:grid-cols-[1fr_18rem] md:gap-16 items-center"
+          className={`flex flex-col gap-8 md:grid md:grid-rows-subgrid ${video ? "md:row-span-2" : ""}`}
         >
-          <div className="max-w-xl">
-            <h3 className="project-title mb-4">{title}</h3>
+          <div>
+            <h3 className="font-secondary font-light italic lowercase text-2xl md:text-5xl mb-4">{title}</h3>
             <DetailList
               items={[
                 { label: "problem", content: problem },
@@ -34,7 +36,7 @@ export default function FeatureList({
             />
           </div>
           {video && (
-            <BrowserFrame className="mt-8 md:mt-0 max-w-72 mx-auto">
+            <BrowserFrame className="max-w-80 mx-auto self-start">
               <LoopingVideo src={video.src} poster={video.poster} label={title} />
             </BrowserFrame>
           )}

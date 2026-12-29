@@ -75,13 +75,6 @@ export const projectData: Project[] = [
           poster: mobileImgPaginationPoster,
         },
       },
-      {
-        title: "fit scale",
-        problem:
-          "Shoppers needed a clearer way to understand how a garment fits before making a purchase.",
-        solution:
-          "Worked with merchandising to develop a five-point fit scale that communicates how a product fits, giving shoppers a more consistent and intuitive way to assess fit across products.",
-      },
     ],
     images: [],
     tech: ["React", "TypeScript", "Tailwind CSS", "Shopify Hydrogen", "Claude"],

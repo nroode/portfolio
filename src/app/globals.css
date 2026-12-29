@@ -51,7 +51,7 @@
 }
 
 @utility page-container {
-  @apply px-5 md:pl-40 md:pr-10 max-w-7xl mx-auto;
+  @apply px-5 md:pl-52 md:pr-10 max-w-7xl mx-auto;
 }
 
 @utility project-title {
