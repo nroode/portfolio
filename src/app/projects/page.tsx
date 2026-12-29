@@ -24,9 +24,9 @@ function ProjectGroup({
 }: ProjectGroupProps) {
   return (
     <div
-      className={`md:grid md:grid-cols-[1fr_1.5fr] items-center md:gap-x-20 md:gap-y-10 ${className}`}
+      className={`lg:grid lg:grid-cols-[1fr_1.5fr] items-center lg:gap-x-20 lg:gap-y-10 ${className}`}
     >
-      <div className="mb-8 md:mb-0">
+      <div className="mb-8 lg:mb-0">
         <h2 className="group-title">{title}</h2>
         <p className="font-secondary">{description}</p>
       </div>

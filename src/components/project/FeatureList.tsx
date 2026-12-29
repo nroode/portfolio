@@ -19,12 +19,12 @@ export default function FeatureList({
 }) {
   return (
     <div
-      className={`flex flex-col gap-16 md:grid md:grid-cols-2 md:gap-x-16 md:gap-y-10 ${className}`}
+      className={`flex flex-col gap-16 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10 ${className}`}
     >
       {features.map(({ title, problem, solution, video }) => (
         <article
           key={title}
-          className={`flex flex-col gap-8 md:grid md:grid-rows-subgrid ${video ? "md:row-span-2" : ""}`}
+          className={`flex flex-col gap-8 lg:grid lg:grid-rows-subgrid ${video ? "lg:row-span-2" : ""}`}
         >
           <div>
             <h3 className="font-secondary font-light italic lowercase text-2xl md:text-5xl mb-4">{title}</h3>
