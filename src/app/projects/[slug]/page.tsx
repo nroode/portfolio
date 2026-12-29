@@ -45,6 +45,7 @@ const detailLabels: Record<keyof ProjectDetails, string> = {
   context: "context",
   problem: "problem",
   what: "solution",
+  design: "design",
   role: "contributions",
   result: "result",
 };

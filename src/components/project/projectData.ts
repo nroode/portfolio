@@ -24,6 +24,7 @@ export interface ProjectDetails {
   context?: string;
   problem?: string;
   what?: string;
+  design?: string;
   role?: string[];
   result?: string;
 }
@@ -51,6 +52,7 @@ export const projectData: Project[] = [
     fullDescription: {
       context:
         "After goop.com relaunched on Shopify in August 2025, the team no longer had a dedicated designer, but the storefront still needed new features and ongoing improvements. I took on more of the design and UX decisions, working within the design system established for the relaunch and partnering with marketing and merchandising to understand their goals. I then designed and implemented the solutions.",
+      design: "Me, using Claude to explore early options",
     },
     features: [
       {
@@ -88,6 +90,7 @@ export const projectData: Project[] = [
       problem:
         "goop.com's legacy platform made it difficult for internal teams to manage and update the site independently, creating a reliance on engineering for routine changes. A slow checkout experience was also a longstanding source of friction for customers.",
       what: "Rebuilt goop.com, migrating from Spree to Shopify alongside a complete site redesign. The headless storefront was built with Shopify Hydrogen, React Router, and Tailwind CSS, integrating Shopify for commerce and Payload CMS for editorial content.",
+      design: "An outside agency",
       role: [
         "Built site-wide navigation and search, integrating Algolia's search and discovery capabilities",
         "Developed product listing pages with filtering and product discovery functionality",
@@ -119,13 +122,15 @@ export const projectData: Project[] = [
       problem:
         "The legacy site was slow and missing the table-stakes features shoppers need to find and buy products easily.",
       what: "Improved site speed, Core Web Vitals, and accessibility across goop.com, and shipped new features that made it easier for shoppers to find products, often validating them through A/B tests.",
+      design: "goop's in-house UX designer",
       role: [
         "Added category and price filters to make products easier to find",
         "Refreshed the fashion product cards",
         "Built a quick shop on product listing pages so shoppers can see key details, availability, and every product image without leaving the page",
-        "Added a mini cart across the site, letting shoppers review and update their cart without interrupting their browsing",
+        "Built most of the front end for a site-wide mini cart, letting shoppers review and update their cart without interrupting their browsing",
+        "Built an account dropdown menu in the site header, giving shoppers quick access to key account areas like subscriptions and addresses, and encouraging sign-ins and sign-ups that power personalization",
       ],
-      result: "",
+      result: "The new account dropdown increased account creation by 21%.",
     },
     link: "link",
     images: [plpImg, routinesImg, miniCartImg, quickShopImg],
@@ -140,6 +145,8 @@ export const projectData: Project[] = [
       problem:
         "goop needed to ensure consistent branding across its website, both in the legacy experience (which was composed of micro-frontends) and during its redesign.",
       what: "Worked across several generations of goop's component libraries, starting with an early library for the original Spree storefront. Most extensively, developed and maintained a React component library in Storybook for the legacy goop.com experience, keeping branding consistent across its micro-frontends. For the Shopify rebuild, built a design system of reusable components within the Hydrogen storefront, also documented in Storybook, working with designers to translate Figma designs and prototypes into functional UI.",
+      design:
+        "goop's in-house UX designer and an outside agency (for the Shopify rebuild)",
       role: [
         "Created foundational components such as buttons, headlines, and form elements, accounting for each interactive state (hover, active, disabled)",
         "Built product cards, carousels, and other commerce components",
@@ -168,6 +175,7 @@ export const projectData: Project[] = [
     title: "editorial & brand experiences",
     description: "300+ editorial pages, newsletters, and campaigns",
     fullDescription: {
+      design: "goop's design team",
       role: [
         "Built 300+ high-fidelity editorial web pages and digital experiences on a fast-paced web team, working closely with designers and editors to turn designs into responsive pages",
         "Developed marketing landing pages for product launches",
